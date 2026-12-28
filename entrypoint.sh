@@ -73,7 +73,8 @@ start_runner() {
     if [ ! -d "$dir" ]; then
         cp -a /opt/runner "$dir"
     fi
-    rm -f "$dir/.runner" "$dir/.credentials" "$dir/.credentials_rsaparams"
+    rm -f "$dir/.runner" "$dir/.runner_migrated" \
+          "$dir/.credentials" "$dir/.credentials_migrated" "$dir/.credentials_rsaparams"
 
     if ! token="$(runner_token "$repo" registration)"; then
         log "SKIP $repo: cannot get a registration token (check the repo name and the token's Administration permission)"
